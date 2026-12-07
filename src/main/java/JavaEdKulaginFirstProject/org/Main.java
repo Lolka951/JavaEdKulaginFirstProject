@@ -1,35 +1,21 @@
 package JavaEdKulaginFirstProject.org;
 
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 
-        char[] chars = "h22534$JafZ*&&".toCharArray();
-        int left = 0;
-        int right = chars.length - 1;
+        Scanner scanner = new Scanner(System.in);
 
-        while (left < right) {
-            char tempLeftChar = chars[left];
-            char tempRightChar = chars[right];
-            if (Character.isLetter(tempLeftChar) && Character.isLetter(tempRightChar)) {
-                char tmp = chars[left];
-                chars[left] = chars[right];
-                chars[right] = tmp;
-                left++;
-                right--;
-            }
-            else {
-                if (!Character.isLetter(tempLeftChar)) {
-                    left++;
-                }
-                if (!Character.isLetter(tempRightChar)) {
-                    right--;
-                }
-            }
-        }
+        System.out.print("Введите строку: ");
+        String input = scanner.nextLine();
 
-        System.out.println(new String(chars));
+        String result = ReverseString.reverse(input);
+
+        System.out.println("Выполнен риверс строки:");
+        System.out.println(result);
 
     }
 }
