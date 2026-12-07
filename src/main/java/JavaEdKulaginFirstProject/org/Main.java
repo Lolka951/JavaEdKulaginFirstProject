@@ -4,17 +4,32 @@ package JavaEdKulaginFirstProject.org;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        char[] chars = "h22534$JafZ*&&".toCharArray();
+        int left = 0;
+        int right = chars.length - 1;
+
+        while (left < right) {
+            char tempLeftChar = chars[left];
+            char tempRightChar = chars[right];
+            if (Character.isLetter(tempLeftChar) && Character.isLetter(tempRightChar)) {
+                char tmp = chars[left];
+                chars[left] = chars[right];
+                chars[right] = tmp;
+                left++;
+                right--;
+            }
+            else {
+                if (!Character.isLetter(tempLeftChar)) {
+                    left++;
+                }
+                if (!Character.isLetter(tempRightChar)) {
+                    right--;
+                }
+            }
         }
 
-        System.out.printf("Go Go!");
+        System.out.println(new String(chars));
 
     }
 }
