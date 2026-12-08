@@ -3,6 +3,9 @@ package JavaEdKulaginFirstProject.org;
 public class ReverseString {
     public static String reverse(String text) {
 
+        if (text == null) {
+            return "";
+        }
         char[] chars = text.toCharArray();
         int left = 0;
         int right = chars.length - 1;
